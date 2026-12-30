@@ -126,6 +126,25 @@ if(form){
    });
    if(r.status===429){feedback.textContent='Too many requests. Please wait before trying again.';$('#fallback').hidden=false;return;}
    if(!r.ok||!(await r.json()).ok)throw Error();
+   clearTimeout(timer);
+   feedback.textContent='Request saved. Notifying the team…';
+   const {id,name,email,phone,postcode,service,request}=payload;
+   let status='failed';
+   try{
+    const notification=await fetch('https://formsubmit.co/ajax/moqim-qayumi@hotmail.com',{
+     method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
+     headers:{'Content-Type':'application/json',Accept:'application/json'},
+     body:JSON.stringify({_subject:'Reliable quote request - '+service+' - '+id.slice(0,8).toUpperCase(),
+      _url:'https://reliable-plumbing-electric.pages.dev/quote/',name,email,phone,postcode,service,request,reference:id}),
+     signal:AbortSignal.timeout(15000)
+    });
+    const receipt=await notification.json();
+    if(/activat|confirm your email/i.test(receipt.message||''))status='activation_required';
+    else if(notification.ok&&String(receipt.success)==='true')status='accepted';
+   }catch{ /* Saved requests remain available even if the provider is unreachable. */ }
+   fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id,browserNotification:status}),keepalive:true}).catch(()=>{});
+   $('#mailnote').hidden=status==='accepted';
    review.hidden=true;$('#sent').hidden=false;
    $('#reference').textContent='Reference: '+payload.id.slice(0,8).toUpperCase();
    $('#sent h2').focus();form.reset();payload=null;$('#draft').textContent='';

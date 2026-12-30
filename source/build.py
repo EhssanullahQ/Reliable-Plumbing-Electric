@@ -137,6 +137,7 @@ info('privacy','Privacy & cookies','How information is handled when you browse t
  ('Who handles your information',esc(company)+', '+address+', is the controller for customer enquiries. Email '+contact+' about your information or to make a complaint.'),
  ('Browsing and cookies','The site uses local images and fonts. It sets no advertising or analytics cookies and uses no tracking pixels. Cloudflare hosts this website. It may use essential session and security cookies and process technical information such as IP addresses, device details, requested pages and timestamps to deliver and protect the site. See '+link('https://www.cloudflare.com/privacypolicy/','Cloudflare’s privacy notice')+'.'),
  ('Online quote requests','Searches, postcode checks and draft requests stay in your browser until you submit a quote. When you select Send request, we store your name, email, phone number, postcode, service and job details in Supabase so our team can review your request and contact you. We use a daily hash of your IP address to limit spam.'),
+ ('Email notifications','After we save your request, your browser sends the same details and a reference directly to FormSubmit to notify our team by email. FormSubmit receives your IP address as part of that connection. We do not include it in the message fields. FormSubmit retains submissions for 30 days. See '+link('https://formsubmit.co/privacy.pdf','FormSubmit’s privacy notice (PDF)')+'. If the email fails, we still have your saved request.'),
  ('When you contact us','We receive the details you choose to share, such as your name, contact information, postcode, job description and any photos. We use them to respond, prepare estimates, arrange visits and carry out agreed work. We may need more details to prepare a quote. Please leave out payment details, access codes and sensitive personal information.'),
  ('Legal bases','We rely on steps you ask us to take before entering a contract and performance of the contract for your own quote or job. Our legitimate interests include answering general and business enquiries, keeping the site secure and resolving disputes. Legal obligations may require us to keep tax records. Enquiries do not sign you up for marketing.'),
  ('Who receives data','Relevant staff, technical and communication service providers, tradespeople involved in a job and professional advisers may need access. We may share information when required by law. Providers may process information outside the UK. Where required, transfers need a UK adequacy decision or appropriate safeguards such as approved contractual terms. Contact us for details and copies of applicable safeguards.'),
@@ -157,21 +158,21 @@ page('quote','Request a quote','Request a quote online for plumbing, electrical 
 <label>Email address<input required id="email" type="email" maxlength="254" autocomplete="email"></label>
 <label>Phone number<input required id="number" type="tel" maxlength="22" autocomplete="tel"></label>
 <input hidden id="website" name="website" autocomplete="off" tabindex="-1">
-<p class="note">Leave out access codes and payment details. We save your details when you send your request. {link('/privacy/','Privacy notice')}</p>
+<p class="note">Leave out access codes and payment details. We save your request in Supabase. Your browser then sends it to FormSubmit to email our team. FormSubmit can see your IP address. {link('/privacy/','Privacy notice')}</p>
 <button class="btn" type="submit">Review request</button></form>
 <div id="review" hidden><h2 tabindex="-1">Review your request</h2><p id="draft"></p>
 <p>Sending this request won’t book a visit or incur a charge.</p>
 <div class="buttons"><button id="sendquote" class="btn">Send request</button><button id="edit" class="textlink">Edit details</button></div>
 <p role="status" id="feedback"></p>
 <p id="fallback" hidden>Need help? Email {link("mailto:"+email,email)} or call {call(tel,"inlinecall")}.</p></div>
-<div hidden id="sent"><h2 tabindex="-1">Request received</h2><p>Thank you. We’ll use your contact details to follow up about the work.</p><p id="reference"></p>{link('/','Back to home','textlink')}</div></div></div></section>''',False)
+<div hidden id="sent"><h2 tabindex="-1">Request received</h2><p>Thank you. We’ll use your contact details to follow up about the work.</p><p id="reference"></p><p id="mailnote" role="status" hidden>Your request is saved, but we couldn’t confirm the email alert. For urgent work, please call {call(tel,"inlinecall")}.</p>{link('/','Back to home','textlink')}</div></div></div></section>''',False)
 idx=[['/'+key+'/',val[0],val[1]] for key,val in pages.items() if key]
 for key,(name,title,desc,jobs,questions) in trades.items():
  idx+=[[f'/{key}/#{slug(n)}',n,d] for n,d,q in jobs]
 (out/'data.js').write_text('const siteIndex='+json.dumps(idx)+';\nconst jobNames='+json.dumps({key:[n for n,d,q in v[3]] for key,v in trades.items()})+';',encoding='utf-8')
 for doc in out.rglob('index.html'):
  data=doc.read_text(encoding='utf-8').replace('<script defer src="/app.js">','<script defer src="/data.js"></script><script defer src="/app.js">')
- if doc.parent.name=='quote': data=data.replace('/app.js"','/app.js?v=2"')
+ if doc.parent.name=='quote': data=data.replace('/app.js"','/app.js?v=4"')
  doc.write_text(data,encoding='utf-8')
 error_page = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Page not found | {esc(company)}</title>

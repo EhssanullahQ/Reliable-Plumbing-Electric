@@ -133,8 +133,8 @@ if(form){
    try{
     const notification=await fetch('https://formsubmit.co/ajax/moqim-qayumi@hotmail.com',{
      method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-     headers:{'Content-Type':'application/json',Accept:'application/json'},
-     body:JSON.stringify({_subject:'Reliable quote request - '+service+' - '+id.slice(0,8).toUpperCase(),
+     headers:{Accept:'application/json'},
+     body:new URLSearchParams({_subject:'Reliable quote request - '+service+' - '+id.slice(0,8).toUpperCase(),
       _url:'https://reliable-plumbing-electric.pages.dev/quote/',name,email,phone,postcode,service,request,reference:id}),
      signal:AbortSignal.timeout(15000)
     });

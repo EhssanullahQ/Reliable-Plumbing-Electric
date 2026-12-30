@@ -8,12 +8,6 @@ Deno.serve(async req=>{
  const token=req.headers.get('x-quote-token')||''
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('')
  if(hash!=='d4a130486a36eb466c1126413dc72840feb3ff51a9825ac2b706603d6029ce94')return reply(403)
- if(req.method==='PATCH'){
-  const {id,status,error}=await req.json()
-  if(!/^[0-9a-f-]{36}$/.test(id)||!['accepted','failed','activation_required'].includes(status))return reply(400)
-  const response=await fetch(table+'?id=eq.'+id+'&notification_status=eq.pending',{method:'PATCH',headers:auth,body:JSON.stringify({notification_status:status,notification_error:status==='accepted'?null:error,notified_at:status==='accepted'?new Date():null})})
-  return reply(response.ok?200:503)
- }
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json')) return reply(405)
  try {
   if(Number(req.headers.get('content-length'))>6000)return reply(413)
@@ -41,6 +35,6 @@ Deno.serve(async req=>{
   }
   if(!saved.ok)return reply(saved.status===429?429:503)
   await saved.text()
-  return Response.json({quote:{id,name,email,phone,postcode,service,request}},{headers:cors})
+  return reply(200)
  }catch(e){return reply(e instanceof SyntaxError?400:503)}
 })

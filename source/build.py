@@ -172,7 +172,7 @@ for key,(name,title,desc,jobs,questions) in trades.items():
 (out/'data.js').write_text('const siteIndex='+json.dumps(idx)+';\nconst jobNames='+json.dumps({key:[n for n,d,q in v[3]] for key,v in trades.items()})+';',encoding='utf-8')
 for doc in out.rglob('index.html'):
  data=doc.read_text(encoding='utf-8').replace('<script defer src="/app.js">','<script defer src="/data.js"></script><script defer src="/app.js">')
- if doc.parent.name=='quote': data=data.replace('/app.js"','/app.js?v=4"')
+ if doc.parent.name=='quote': data=data.replace("default-src 'self';", "default-src 'self'; connect-src 'self' https://formsubmit.co/ajax/moqim-qayumi@hotmail.com;").replace('/app.js"','/app.js?v=4"')
  doc.write_text(data,encoding='utf-8')
 error_page = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Page not found | {esc(company)}</title>

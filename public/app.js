@@ -98,26 +98,40 @@ if(form){
  if(location.hash==='#area=HA8')post.value='HA8 ';
  let editTitle=task.value;
  service.addEventListener('change',()=>{if(task.value===editTitle)task.value='';});
- const mail=$('#sendmail'),sms=$('#sendtext'),mailTo=mail.getAttribute('href'),smsTo=sms.getAttribute('href');
+ const email=$('#email'),send=$('#sendquote'),edit=$('#edit'),feedback=$('#feedback');
+ let payload;
  form.addEventListener('submit',e=>{
   e.preventDefault();
   const p=postcode(post.value),phoneText=phone.value.trim();
   if(!valid(post,p,'Enter a full UK postcode, for example HA8 6LE.')||
     !valid(task,task.value.trim(),'Tell us what work you need.')||
-    !valid(nameInput,nameInput.value.trim(),'Please enter your name.')||
-    !valid(phone,!phoneText||(/^\+?[\d\s()-]+$/.test(phoneText)&&/^\d{7,15}$/.test(phoneText.replace(/\D/g,''))),'Enter a phone number or leave this blank.'))return;
+    !valid(nameInput,nameInput.value.trim()&&!/[<>]/.test(nameInput.value),'Please enter your name.')||
+    !valid(email,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value),'Enter a valid email address.')||
+    !valid(phone,/^\+?[\d ()-]+$/.test(phoneText)&&/^\d{7,15}$/.test(phoneText.replace(/\D/g,'')),'Enter a phone number with 7 to 15 digits.'))return;
   post.value=p;
-  const category=service.selectedOptions[0].text;
-  const scope = ({other:'this work',multiple:'this project',electrical:'electrical work',bathrooms:'bathroom work'})[service.value]||category.toLowerCase();
-  const msg=['Hello Reliable,','Please could you quote for '+scope+' in '+p+'?',task.value.trim(),'Please confirm availability and any visit charge.',nameInput.value.trim(),phoneText].filter(Boolean).join('\n');
-  $('#draft').textContent=msg;
-  mail.href=mailTo+'?subject='+encodeURIComponent('Quote request – '+category)+'&body='+encodeURIComponent(msg);
-  sms.href=smsTo+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(msg);
-  form.hidden=true;review.hidden=false;$('#copyresult').textContent='';$('#review h2').focus();
+  const fields={name:nameInput.value.trim(),phone:phoneText,email:email.value.trim(),postcode:p,service:service.value,request:task.value.trim(),website:$('#website').value};
+  if(!payload||Object.keys(fields).some(k=>fields[k]!==payload[k]))payload={...fields,id:crypto.randomUUID()};
+  $('#draft').textContent=[service.selectedOptions[0].text+' · '+p,'',payload.request,'',payload.name,payload.email,payload.phone].join('\n');
+  form.hidden=true;review.hidden=false;feedback.textContent='';$('#review h2').focus();
  });
- $('#edit').onclick=()=>{review.hidden=true;form.hidden=false;task.focus();};
- $('#copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('#draft').textContent);$('#copyresult').textContent='Message copied.';}
-  catch{const r=document.createRange();r.selectNodeContents($('#draft'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copyresult').textContent='Use Copy on the selected message.';}
+ edit.onclick=()=>{review.hidden=true;form.hidden=false;task.focus();};
+ send.onclick=async()=>{
+  if(send.disabled||!payload)return;
+  send.disabled=edit.disabled=true;
+  feedback.textContent='Sending your request…';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+  try{
+   const r=await fetch('/api/quote',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal
+   });
+   if(r.status===429){feedback.textContent='Too many requests. Please wait before trying again.';$('#fallback').hidden=false;return;}
+   if(!r.ok||!(await r.json()).ok)throw Error();
+   review.hidden=true;$('#sent').hidden=false;
+   $('#reference').textContent='Reference: '+payload.id.slice(0,8).toUpperCase();
+   $('#sent h2').focus();form.reset();payload=null;$('#draft').textContent='';
+  }catch{
+   feedback.textContent='We couldn’t confirm receipt. Try sending again or contact us directly.';
+   $('#fallback').hidden=false;
+  }finally{clearTimeout(timer);send.disabled=edit.disabled=false;}
  };
 }

@@ -115,7 +115,7 @@ contact=f'{link("mailto:"+email,email)} or call {call(tel,"inlinecall")}'
 page('contact','Contact us','Talk to Reliable Plumbing & Electric Ltd in Edgware by phone or email.', intro('Contact us','Contact us','Call for urgent repairs or send us the details of a planned job.')+f'''<section class="wrap block contacttiles"><div class="tiles">
 <article>{i('phone')}<h2>Call the team</h2><p>For availability, existing bookings and urgent repairs.</p>{call(tel,'textlink')}</article>
 <article>{i('mail')}<h2>Email us</h2><p>Send photos, plans or a question about your project.</p>{link('mailto:'+email,email,'textlink')}</article>
-<article>{i('doc')}<h2>Plan a job</h2><p>Prepare a quote request to send by text or email.</p>{quote()}</article></div></section>'''+copyblock([('Already had a visit?',link('/support/','Get aftercare or raise a concern')+'. Have your invoice or job reference handy if you have one.'),('Registered office',esc(company)+'<br>'+address+'<br>For correspondence. Please arrange visits by phone.')]),False)
+<article>{i('doc')}<h2>Plan a job</h2><p>Send a quote request online.</p>{quote()}</article></div></section>'''+copyblock([('Already had a visit?',link('/support/','Get aftercare or raise a concern')+'. Have your invoice or job reference handy if you have one.'),('Registered office',esc(company)+'<br>'+address+'<br>For correspondence. Please arrange visits by phone.')]),False)
 page('emergency','Emergency help','Who to call for urgent plumbing or electrical problems, a gas leak or a power cut.',intro('Emergency help','Emergency help','If there’s a fire or anyone is in immediate danger, get to safety and call 999.',cta=link('tel:999',i('phone')+'Call 999','btn'))+f'''<section class="wrap block emergencies"><div class="tiles">
 <article><h2>Smell gas?</h2><p>Leave the building. Avoid flames and electrical switches. From outside, call the National Gas Emergency Service immediately.</p>{link('tel:0800111999',i('phone')+'0800 111 999','btn')}</article>
 <article><h2>Power cut?</h2><p>If the electricity supply to your area has failed, contact the local electricity network operator. Stay well away from damaged cables.</p>{link('tel:105',i('phone')+'Call 105','btn')}</article>
@@ -127,16 +127,16 @@ info('support','Aftercare & complaints','Tell us what happened and what you woul
 info('terms','Terms & cancellations','These terms explain how website enquiries work and what to check before agreeing to a job.',[
  ('Who we are',esc(company)+' is registered in England and Wales under number '+link(register,'16419256')+'. Our registered office is '+address+'. Email '+contact+'.'),
  ('Using this site','The information here is general guidance. A professional needs to assess your specific installation. Images are AI-generated illustrations of typical work, staff and vehicles. They do not document real jobs or identify a particular engineer.'),
- ('Enquiries and appointments','The website prepares a request for you to send through your own messaging or email app. Sending an enquiry does not book a visit, accept a quote or authorise a charge. No payment is taken on this site. Contact us by phone if you have not heard back.'),
+ ('Enquiries and appointments','You can review your details before submitting the online request. Sending an enquiry does not book a visit, accept a quote or authorise a charge. No payment is taken on this site. Contact us by phone if you have not heard back.'),
  ('Agreeing work','Before you commit, confirm the scope, timescale, total price including taxes or how it is calculated, any attendance or diagnostic fees, materials, payment, cancellation and aftercare arrangements. Ask for these details in writing. The terms agreed for your job apply alongside your legal rights.'),
  ('Cancelling a service','For many consumer service contracts agreed at a distance or away from our premises, the cancellation period ends 14 days after the day you enter into the contract. Exceptions apply. Contact us promptly by phone, post or email with a clear statement that you wish to cancel. Keep a copy. You can use the wording below or your own.'),
  ('Starting early and urgent work','If you expressly request an early start within the cancellation period and the required information has been provided, you may have to pay a proportionate amount for work completed before cancellation. The right can end on full performance with your prior express request and acknowledgement. A visit specifically requested for urgent repairs or maintenance is generally exempt for that urgent work and necessary replacement parts. Extra work or goods may still carry cancellation rights.'),
  ('Example cancellation notice',f'To {esc(company)}, {address}, {email}.<br><br>I give notice that I cancel my contract for the following service [describe service], ordered on [date].<br>Name [your name]<br>Address [your address]<br>Date [today’s date]<br>Signature [only if sent on paper]'),
  ('Consumer rights','Services must be carried out with reasonable care and skill. Depending on the circumstances, remedies can include repeat performance or a price reduction. Nothing here limits your statutory rights. See '+link('/support/','aftercare and complaints')+' for help.')],cta=False)
-info('privacy','Privacy & cookies','How information is handled when you browse this site or ask us about a job. Updated 29 December 2026.',[
+info('privacy','Privacy & cookies','How information is handled when you browse this site or ask us about a job. Updated 30 December 2026.',[
  ('Who handles your information',esc(company)+', '+address+', is the controller for customer enquiries. Email '+contact+' about your information or to make a complaint.'),
- ('Browsing and cookies','The site uses local images and fonts. It sets no advertising or analytics cookies and uses no tracking pixels. Vercel hosts this website. It may use essential session and security cookies and process technical information such as IP addresses, device details, requested pages and timestamps to deliver and protect the site. See '+link('https://vercel.com/legal/privacy-notice','Vercel’s privacy notice')+'.'),
- ('Search, postcode checks and drafts','Searches, postcode checks and quote drafts are processed in your browser. This site does not save a copy of your entries in a website database. Opening your email or text app passes the draft to that app. You decide whether to send it. Your device or app may keep drafts or sent messages. Copying a message puts it on your device clipboard.'),
+ ('Browsing and cookies','The site uses local images and fonts. It sets no advertising or analytics cookies and uses no tracking pixels. Cloudflare hosts this website. It may use essential session and security cookies and process technical information such as IP addresses, device details, requested pages and timestamps to deliver and protect the site. See '+link('https://www.cloudflare.com/privacypolicy/','Cloudflare’s privacy notice')+'.'),
+ ('Online quote requests','Searches, postcode checks and draft requests stay in your browser until you submit a quote. When you select Send request, we store your name, email, phone number, postcode, service and job details in Supabase and send them to the business inbox through FormSubmit. FormSubmit may retain submissions for 30 days. We use a daily hash of your IP address to limit spam.'),
  ('When you contact us','We receive the details you choose to share, such as your name, contact information, postcode, job description and any photos. We use them to respond, prepare estimates, arrange visits and carry out agreed work. We may need more details to prepare a quote. Please leave out payment details, access codes and sensitive personal information.'),
  ('Legal bases','We rely on steps you ask us to take before entering a contract and performance of the contract for your own quote or job. Our legitimate interests include answering general and business enquiries, keeping the site secure and resolving disputes. Legal obligations may require us to keep tax records. Enquiries do not sign you up for marketing.'),
  ('Who receives data','Relevant staff, technical and communication service providers, tradespeople involved in a job and professional advisers may need access. We may share information when required by law. Providers may process information outside the UK. Where required, transfers need a UK adequacy decision or appropriate safeguards such as approved contractual terms. Contact us for details and copies of applicable safeguards.'),
@@ -146,7 +146,7 @@ info('privacy','Privacy & cookies','How information is handled when you browse t
 info('accessibility','Accessibility','If you find a barrier on this website, you can request help by phone or email.',[
  ('Using the website','Use Tab and Shift+Tab to move through links and controls. Press Enter to follow a link, Space to expand a menu and Escape to close it. A skip link takes you straight to the page content. You can also use your browser’s zoom and text size settings.'),
  ('Getting help','Email '+contact+' for an alternative to the online form. If a page is difficult to use, let us know which page, what happened and what format works for you.')],cta=False)
-page('quote','Request a quote','Prepare a request for plumbing, electrical and property work by email or text.',f'''<section class="request"><div class="wrap reqgrid"><div>{ey('Get in touch')}{h1("Request a quote")}<p>Tell us what needs doing. You’ll review your message before sending it by email or text.</p>
+page('quote','Request a quote','Request a quote online for plumbing, electrical and property work.',f'''<section class="request"><div class="wrap reqgrid"><div>{ey('Get in touch')}{h1("Request a quote")}<p>Tell us what needs doing. Review your details before sending your request directly to our team.</p>
 <h3>Need help sooner?</h3><p>Call for current availability.</p>{call(tel,'headcall')}<p>{link('/emergency/','Emergency contacts','textlink')}</p></div>
 <div class="paper" id="request">
 <noscript>To request a quote, email {contact}. Include your postcode and the service you need.</noscript>
@@ -154,19 +154,24 @@ page('quote','Request a quote','Prepare a request for plumbing, electrical and p
 <label>Postcode<input required id="post" autocomplete="postal-code" placeholder="e.g. HA8 6LE" maxlength="10"></label></div>
 <label>What needs doing?<textarea id="task" placeholder="Describe the problem or the work you’re planning" rows="4" maxlength="430" required></textarea></label>
 <label>Your name<input id="client" autocomplete="name" required maxlength="60"></label>
-<label>Phone number <span>(optional)</span><input id="number" type="tel" maxlength="22" autocomplete="tel"></label>
-<p class="note">Leave out access codes and payment details. Your draft stays in this browser until you choose how to share it. {link('/privacy/','Privacy notice')}</p>
+<label>Email address<input required id="email" type="email" maxlength="254" autocomplete="email"></label>
+<label>Phone number<input required id="number" type="tel" maxlength="22" autocomplete="tel"></label>
+<input hidden id="website" name="website" autocomplete="off" tabindex="-1">
+<p class="note">Leave out access codes and payment details. We save your details and email our team when you send your request. {link('/privacy/','Privacy notice')}</p>
 <button class="btn" type="submit">Review request</button></form>
-<div id="review" hidden><h2 tabindex="-1">Review your request</h2><p id="draft"></p><p>Choose an app, then press Send in that app. This won’t book a visit.</p>
-<div class="buttons"><a class="btn" id="sendmail" href="mailto:{email}">{i('mail')}Open email</a><a class="btn border" id="sendtext" href="sms:{num}">{i('message')}Open text app</a></div>
-<p class="note">If your app doesn’t open, copy the message and email {email} or text {tel}. Standard message charges may apply.</p>
-<div class="buttons"><button id="copy" class="textlink">Copy message</button><button id="edit" class="textlink">Edit details</button></div><div role="status" id="copyresult"></div></div></div></div></section>''',False)
+<div id="review" hidden><h2 tabindex="-1">Review your request</h2><p id="draft"></p>
+<p>Sending this request won’t book a visit or incur a charge.</p>
+<div class="buttons"><button id="sendquote" class="btn">Send request</button><button id="edit" class="textlink">Edit details</button></div>
+<p role="status" id="feedback"></p>
+<p id="fallback" hidden>Need help? Email {link("mailto:"+email,email)} or call {call(tel,"inlinecall")}.</p></div>
+<div hidden id="sent"><h2 tabindex="-1">Request received</h2><p>Thank you. We’ll use your contact details to follow up about the work.</p><p id="reference"></p>{link('/','Back to home','textlink')}</div></div></div></section>''',False)
 idx=[['/'+key+'/',val[0],val[1]] for key,val in pages.items() if key]
 for key,(name,title,desc,jobs,questions) in trades.items():
  idx+=[[f'/{key}/#{slug(n)}',n,d] for n,d,q in jobs]
 (out/'data.js').write_text('const siteIndex='+json.dumps(idx)+';\nconst jobNames='+json.dumps({key:[n for n,d,q in v[3]] for key,v in trades.items()})+';',encoding='utf-8')
 for doc in out.rglob('index.html'):
  data=doc.read_text(encoding='utf-8').replace('<script defer src="/app.js">','<script defer src="/data.js"></script><script defer src="/app.js">')
+ if doc.parent.name=='quote': data=data.replace('/app.js"','/app.js?v=2"')
  doc.write_text(data,encoding='utf-8')
 error_page = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Page not found | {esc(company)}</title>

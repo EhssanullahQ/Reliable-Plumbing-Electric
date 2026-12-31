@@ -131,11 +131,11 @@ if(form){
    const {id,name,email,phone,postcode,service,request}=payload;
    let status='failed';
    try{
-    const notification=await fetch('https://formsubmit.co/ajax/moqim-qayumi@hotmail.com',{
+    const notification=await fetch('https://api.web3forms.com/submit',{
      method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
      headers:{Accept:'application/json'},
-     body:new URLSearchParams({_subject:'Reliable quote request - '+service+' - '+id.slice(0,8).toUpperCase(),
-      _url:'https://reliable-plumbing-electric.pages.dev/quote/',name,email,phone,postcode,service,request,reference:id}),
+     body:new URLSearchParams({access_key:'8af2feb2-750c-4cf6-9b9d-e57bbce6b543',subject:'Reliable quote request - '+service+' - '+id.slice(0,8).toUpperCase(),
+      from_name:'Reliable Plumbing & Electric',name,email,phone,postcode,service,message:request,reference:id}),
      signal:AbortSignal.timeout(15000)
     });
     const receipt=await notification.json();

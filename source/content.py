@@ -45,7 +45,7 @@ trades = {
 [('Can I combine tiling and plumbing?', 'Yes. Include both in the same request so the team can consider the order of work, access and time needed between trades.'),('Will making good be included?', 'Ask for preparation, repairs to surrounding finishes and waste removal to be listed in the quote so it’s clear which items are covered.')])
 }
 general_faq = [
-('Which areas do you cover?', 'We’re based in Edgware and work in the surrounding area. Use the postcode checker or call with the first part of your postcode to check availability.'),
+('Which areas do you cover?', 'We cover Edgware and the surrounding area. Use the postcode checker or call with the first part of your postcode to check availability.'),
 ('How much will my job cost?', 'It depends on the work, the parts and how easy it is to reach the problem. Ask for the total including any visit fee and VAT before agreeing to a booking.'),
 ('Can you help with more than one trade?', 'Yes. For example, a bathroom refit can involve a plumber, an electrician and a tiler. Describe the whole project in one request and choose “Several trades” on the form.'),
 ('Can I request an urgent visit?', 'Call us directly for current availability. Email and text requests are for planned jobs. If there’s immediate danger, call 999. For a suspected gas leak, get outside and call 0800 111 999.'),

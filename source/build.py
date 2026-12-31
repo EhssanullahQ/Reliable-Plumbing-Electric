@@ -9,7 +9,6 @@ num='+447866311329'
 email='moqim-qayumi@hotmail.com'
 company='Reliable Plumbing & Electric Ltd'
 address='7 Pembury Road, Tottenham, London, N17 6SR'
-registered='Liberty House, 30 Whitchurch Lane, Edgware, HA8 6LE'
 register='https://find-and-update.company-information.service.gov.uk/company/16419256'
 out.joinpath('assets/mark.svg').write_text(mark,encoding='utf-8')
 logo=f'<a href="/" class="brand" aria-label="Reliable Plumbing and Electric home">{mark}<span>Reliable<small>PLUMBING &amp; ELECTRIC</small></span></a>'
@@ -43,7 +42,7 @@ header=f'''<a href="#main" class="skip">Skip to content</a><header><div class="w
 trade_links=''.join(link('/'+k+'/',x[0]) for k,x in trades.items())
 bottom=f'''<section class="base"><div class="wrap"><h2>Let’s talk about your job.</h2><div>{call()}{quote(cl='btn outline')}</div></div></section>'''
 footer=f'''<footer><div class="wrap foot"><div>{logo}{call(tel,"footcall")}{link('mailto:'+email,email)}</div><div><b>Our services</b>{trade_links}</div><div><b>Company</b>{aux}{link('/business/','Landlords & businesses')}</div><div><b>Customer care</b>{link('/quote/','Request a quote')}{link('/emergency/','Emergency help')}{link('/support/','Aftercare & complaints')}{link('/terms/','Terms & cancellations')}{link('/privacy/','Privacy & cookies')}{link('/accessibility/','Accessibility')}</div></div>
-<div class="wrap legal"><div>© 2026 {esc(company)}. Registered in England and Wales. Company number {link(register,'16419256')}.<br>Correspondence: {address}.<br>Registered office: {registered}.</div><a href="#top">Back to top</a></div></footer>
+<div class="wrap legal"><div>© 2026 {esc(company)}. Registered in England and Wales. Company number {link(register,'16419256')}.<br>Correspondence: {address}.</div><a href="#top">Back to top</a></div></footer>
 <div class="dock">{call('Call now','btn outline')}{quote()}</div>
 <dialog aria-labelledby="searchtitle" id="search"><div class="dialogtop"><h2 id="searchtitle">Find a service</h2><button aria-label="Close search">{i('close')}</button></div>
 <label class="find">{i('search')}<input id="query" type="search" aria-label="Search services and pages" placeholder="Try leaks, rewiring or prices" autocomplete="off"></label><p id="count" role="status"></p><div class="matches"></div></dialog>'''
@@ -126,7 +125,7 @@ info('support','Aftercare & complaints','Tell us what happened and what you woul
  ('What happens next','We’ll check the job details, ask for further information or arrange an inspection where appropriate, and explain our proposed resolution. If you disagree, ask for a review and a written response.'),
  ('Your options','Your statutory rights continue to apply. You can obtain independent help from '+link('https://www.citizensadvice.org.uk/consumer/','Citizens Advice')+'. For a concern about personal information, see '+link('/privacy/','privacy and cookies')+'.')],actions=link('/emergency/','Emergency help','btn'),cta=False)
 info('terms','Terms & cancellations','These terms explain how website enquiries work and what to check before agreeing to a job.',[
- ('Who we are',esc(company)+' is registered in England and Wales under number '+link(register,'16419256')+'. Our registered office is '+registered+'. Email '+contact+'.'),
+ ('Who we are',esc(company)+' is registered in England and Wales under number '+link(register,'16419256')+'. Our correspondence address is '+address+'. Email '+contact+'.'),
  ('Using this site','The information here is general guidance. A professional needs to assess your specific installation. Images are AI-generated illustrations of typical work, staff and vehicles. They do not document real jobs or identify a particular engineer.'),
  ('Enquiries and appointments','You can review your details before submitting the online request. Sending an enquiry does not book a visit, accept a quote or authorise a charge. No payment is taken on this site. Contact us by phone if you have not heard back.'),
  ('Agreeing work','Before you commit, confirm the scope, timescale, total price including taxes or how it is calculated, any attendance or diagnostic fees, materials, payment, cancellation and aftercare arrangements. Ask for these details in writing. The terms agreed for your job apply alongside your legal rights.'),
@@ -153,7 +152,7 @@ page('quote','Request a quote','Request a quote online for plumbing, electrical 
 <div class="paper" id="request">
 <noscript>To request a quote, email {contact}. Include your postcode and the service you need.</noscript>
 <form id="quote" hidden><div class="formrow"><label>Service<span class="select"><select required id="service">{selection()}</select>{i("chevron")}</span></label>
-<label>Postcode<input required id="post" autocomplete="postal-code" placeholder="e.g. HA8 6LE" maxlength="10"></label></div>
+<label>Postcode<input required id="post" autocomplete="postal-code" placeholder="Full UK postcode" maxlength="10"></label></div>
 <label>What needs doing?<textarea id="task" placeholder="Describe the problem or the work you’re planning" rows="4" maxlength="430" required></textarea></label>
 <label>Your name<input id="client" autocomplete="name" required maxlength="60"></label>
 <label>Email address<input required id="email" type="email" maxlength="254" autocomplete="email"></label>

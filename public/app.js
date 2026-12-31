@@ -79,7 +79,7 @@ if($('#postcode')){
  $('#postcode').onsubmit=e=>{
   e.preventDefault();
   const p=postcode(inp.value);
-  if(!valid(inp,p,'Enter a full UK postcode, for example HA8 6LE.'))return;
+  if(!valid(inp,p,'Enter a full UK postcode.'))return;
   inp.value=p;
   const code=p.split(' ')[0],home=code==='HA8';
   output.textContent=home?'HA8 is our home area. Contact us to arrange a visit. ':'Please call us to check availability in '+code+'. ';
@@ -103,7 +103,7 @@ if(form){
  form.addEventListener('submit',e=>{
   e.preventDefault();
   const p=postcode(post.value),phoneText=phone.value.trim();
-  if(!valid(post,p,'Enter a full UK postcode, for example HA8 6LE.')||
+  if(!valid(post,p,'Enter a full UK postcode.')||
     !valid(task,task.value.trim(),'Tell us what work you need.')||
     !valid(nameInput,nameInput.value.trim()&&!/[<>]/.test(nameInput.value),'Please enter your name.')||
     !valid(email,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value),'Enter a valid email address.')||

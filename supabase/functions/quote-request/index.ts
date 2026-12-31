@@ -4,40 +4,6 @@ const table = Deno.env.get('SUPABASE_URL')+'/rest/v1/quote_requests'
 const auth = {apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'}
 const reply = (status:number) => Response.json({ok:status===200},{status,headers:cors})
 
-type Quote = {id:string,name:string,phone:string,email:string,postcode:string,service:string,request:string}
-async function confirmQuote(q:Quote, apiKey:string){
- const ref=q.id.slice(0,8).toUpperCase()
- const sender={name:'Reliable Plumbing & Electric Ltd',email:'moqim-qayumi@hotmail.com'}
- const services:Record<string,string>={plumbing:'Plumbing',electrical:'Electrical',drainage:'Drainage',bathrooms:'Bathrooms',building:'Building work',multiple:'Several trades',other:'Something else'}
- // Keep customer text out of headers and neutralise links in user-supplied content.
- const plain=(s:string)=>s.replace(/[\r\n\t]+/g,' ').replace(/\./g,'.\u200b').replace(/:/g,':\u200b')
- const textContent=[
-  'Hello '+plain(q.name)+',','',
-  'Thank you for contacting Reliable Plumbing & Electric. We’ve received your quote request and will review the details below.',
-  '', 'Reference: '+ref, 'Service: '+services[q.service], 'Postcode: '+q.postcode,
-  'Phone: '+q.phone,'Email: '+q.email,'','Your request:',plain(q.request),'',
-  'This confirms receipt only. No appointment has been booked and no price has been agreed.',
-  'To correct any details, reply to this email and include your reference. If you did not make this request, please let us know.',
-  '',sender.name,'7 Pembury Road, Tottenham, London, N17 6SR',
-  'Registered in England and Wales, company no. 16419256.',
-  'Registered office: Liberty House, 30 Whitchurch Lane, Edgware, HA8 6LE.'
- ].join('\n')
- let status='unconfirmed'
- try{
-  const res=await fetch('https://api.brevo.com/v3/smtp/email',{
-   method:'POST',headers:{'api-key':apiKey,'content-type':'application/json',accept:'application/json'},
-   body:JSON.stringify({sender,replyTo:sender,to:[{email:q.email}],subject:'We received your quote request | '+ref,textContent}),
-   signal:AbortSignal.timeout(12000)
-  })
-  status=res.ok?'accepted':'failed'
-  await res.body?.cancel()
- }catch{ /* Avoid resending on an uncertain provider result. */ }
- const update=await fetch(table+'?id=eq.'+q.id,{method:'PATCH',headers:auth,body:JSON.stringify({
-  customer_email_status:status,customer_email_accepted_at:status==='accepted'?new Date():null
- })})
- if(!update.ok)console.warn('Could not record customer receipt status')
-}
-
 Deno.serve(async req=>{
  const token=req.headers.get('x-quote-token')||''
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('')
@@ -70,8 +36,7 @@ Deno.serve(async req=>{
   const ip=req.headers.get('x-visitor')?.split(',')[0].trim()||'unknown'
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key+new Date().toISOString().slice(0,10)+ip))
   const source_hash=btoa(String.fromCharCode(...new Uint8Array(digest)))
-  const mailKey=Deno.env.get('BREVO_API_KEY')?.trim()
-  const row={customer_email_status:mailKey?'pending':'disabled',notification_status:"pending",id,name,email,phone,service,postcode,request,source_hash}
+  const row={notification_status:"pending",id,name,email,phone,service,postcode,request,source_hash}
   const saved=await fetch(table,{method:'POST',headers:auth,body:JSON.stringify(row)})
   if(saved.status===409){
    const existing=await fetch(table+'?id=eq.'+id,{headers:auth})
@@ -80,7 +45,6 @@ Deno.serve(async req=>{
   }
   if(!saved.ok)return reply(saved.status===429?429:503)
   await saved.text()
-  if(mailKey)EdgeRuntime.waitUntil(confirmQuote(row,mailKey).catch(()=>console.warn('Customer receipt task failed')))
   return reply(200)
  }catch(e){return reply(e instanceof SyntaxError?400:503)}
 })
